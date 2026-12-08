@@ -1,0 +1,54 @@
+## Yang perlu diunduh dan dipasang
+
+| Kebutuhan | Fungsi | Unduh |
+|---|---|---|
+| Python 3.10 atau lebih baru | Menjalankan aplikasi | https://www.python.org/downloads/ |
+| Ollama | Menjalankan model AI di komputer sendiri | https://ollama.com/download |
+| Git (opsional) | Mengambil proyek dari GitHub | https://git-scm.com/downloads |
+| Model `qwen2.5-coder:7b` | Otak asisten AI (sekitar 4-5 GB) | diunduh lewat perintah, lihat langkah 4 |
+
+Saat memasang Python di Windows, centang **Add Python to PATH**.
+Spesifikasi yang disarankan: RAM minimal 8 GB (lebih baik 16 GB) dan ruang kosong sekitar 10 GB.
+
+## Cara menjalankan
+
+1. Ambil proyeknya.
+
+   Pakai Git:
+   ```
+   git clone https://github.com/RonataFranklin/proyek-kelompok-5.git
+   cd proyek-kelompok-5
+   ```
+   Atau tanpa Git: di halaman repo klik **Code**, lalu **Download ZIP**, ekstrak, dan buka foldernya di terminal.
+
+2. Buat dan aktifkan lingkungan virtual (cukup sekali dibuat).
+   ```
+   python -m venv venv
+   venv\Scripts\activate
+   ```
+
+3. Instal paket Python.
+   ```
+   pip install -r requirements.txt
+   ```
+
+4. Unduh modelnya (cukup sekali, pastikan Ollama sudah terpasang).
+   ```
+   ollama pull qwen2.5-coder:7b
+   ```
+
+5. Pastikan Ollama aktif. Di Windows biasanya sudah jalan otomatis (ikon di system tray). Kalau belum, buka aplikasi Ollama dari menu Start atau jalankan `ollama serve` di terminal lain.
+
+6. Jalankan aplikasi.
+   ```
+   python -m streamlit run app_unpri1.py
+   ```
+   Browser akan terbuka di `http://localhost:8501`. Kalau di sidebar tertulis "Ollama aktif", berarti semuanya tersambung.
+
+## Menjalankan lagi di lain waktu
+Cukup langkah 2 (hanya `venv\Scripts\activate`) dan langkah 6.
+
+## Masalah umum
+- **`ModuleNotFoundError`:** lingkungan virtual belum aktif, atau langkah 3 belum dijalankan.
+- **"Ollama belum aktif":** lihat langkah 5.
+- **Error soal model atau tools di tab Asisten AI:** pastikan langkah 4 selesai dan nama model di sidebar sama persis dengan `qwen2.5-coder:7b`.
